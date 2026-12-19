@@ -24,7 +24,7 @@ Install it from the [WordPress.org plugin directory](https://wordpress.org/plugi
 ## Requirements
 
 - WordPress 6.4 or later
-- PHP 8.1 or later
+- PHP 8.3 or later
 - For development: Composer, Node.js (version in `.nvmrc`) and WP-CLI
 
 ## Using the plugin
@@ -57,7 +57,7 @@ npm ci
 | `npm run dev` | Rebuild `assets/` from `src/` on every change |
 | `npm run build` | Production build of `src/js` and `src/scss` into `assets/` |
 | `npm run lint` / `npm run lint:fix` | ESLint (`eslint-config-wordpress`) |
-| `composer phpcs` / `composer phpcbf` | WordPress Coding Standards (WordPress-Extra + WordPress-Docs) and PHP 8.1+ compatibility |
+| `composer phpcs` / `composer phpcbf` | WordPress Coding Standards (WordPress-Extra + WordPress-Docs) and PHP 8.3+ compatibility |
 | `npm run make-pot` | Regenerate `languages/brain-2fa.pot` after changing strings |
 | `npm run test:wp` | WP-CLI integration checks in `tests/wp-cli/` against your local site (development sites only) |
 | `bash scripts/check-versions.sh` | Check that the version, requirements and changelog agree |
@@ -96,7 +96,7 @@ brain-2fa/
 
 ### Continuous integration
 
-Every push to `master` and every pull request runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml): PHP syntax on 8.1 to 8.4, PHPCS, ESLint and the production build, the version check, POT freshness and WordPress.org [Plugin Check](https://wordpress.org/plugins/plugin-check/) on the production package. Pull requests must be green.
+Every push to `master` and every pull request runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml): PHP syntax on 8.3 to 8.5, PHPCS, ESLint and the production build, the version check, POT freshness and WordPress.org [Plugin Check](https://wordpress.org/plugins/plugin-check/) on the production package. Pull requests must be green.
 
 ## Contributing
 

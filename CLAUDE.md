@@ -21,7 +21,7 @@ The scripts locate the plugin from their own path, so they work no matter which 
 ### CI (`.github/workflows/ci.yml`)
 
 Every push to `master` and every pull request runs the same checks on GitHub:
-- PHP syntax on 8.1 through 8.4;
+- PHP syntax on 8.3 through 8.5;
 - `composer phpcs`;
 - `npm run lint` and `npm run build`;
 - `scripts/check-versions.sh`;

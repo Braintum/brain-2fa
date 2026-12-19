@@ -1,6 +1,6 @@
 # Architecture
 
-Brain 2FA is a WordPress plugin (PHP 8.1+, WordPress 6.4+) that adds a second authentication factor to the WordPress and WooCommerce login forms.
+Brain 2FA is a WordPress plugin (PHP 8.3+, WordPress 6.4+) that adds a second authentication factor to the WordPress and WooCommerce login forms.
 
 ## Bootstrap
 
@@ -247,6 +247,6 @@ A save that carries `_tab` (`methods`, `requirements` or `trusted-devices`, see 
 
 ## Release build
 
-CI (`.github/workflows/ci.yml`) runs on every push to `master` and every pull request: PHP syntax on 8.1 to 8.4, `composer phpcs`, `npm run lint` and `npm run build`, `scripts/check-versions.sh`, POT freshness, and WordPress.org Plugin Check against `dist/brain-2fa` from `npm run package`.
+CI (`.github/workflows/ci.yml`) runs on every push to `master` and every pull request: PHP syntax on 8.3 to 8.5, `composer phpcs`, `npm run lint` and `npm run build`, `scripts/check-versions.sh`, POT freshness, and WordPress.org Plugin Check against `dist/brain-2fa` from `npm run package`.
 
 `npm run dist` runs: webpack production build, then POT generation (`wp i18n make-pot`), then `composer install --no-dev`, then `scripts/build-dist.php` (skips `vendor/lbuchs/webauthn/_test`, a demo server; copies `assets`, `includes`, `languages`, `vendor`, `brain-2fa.php`, `uninstall.php`, `composer.json`, `composer.lock` and `readme.txt` into `dist/brain-2fa/` and zips it), then restores dev dependencies. `scripts/deploy.sh` publishes `dist/brain-2fa/` to SVN. See `docs/releasing.md`.

@@ -3,7 +3,7 @@
 	<description>WordPress Coding Standards for Brain 2FA.</description>
 
 	<config name="minimum_supported_wp_version" value="6.4"/>
-	<config name="testVersion" value="8.1-"/>
+	<config name="testVersion" value="8.3-"/>
 
 	<file>brain-2fa.php</file>
 	<file>uninstall.php</file>
@@ -26,6 +26,6 @@
 		</properties>
 	</rule>
 
-	<!-- PHP 8.1+ compatibility (uses testVersion above). -->
+	<!-- PHP 8.3+ compatibility (uses testVersion above). -->
 	<rule ref="PHPCompatibilityWP"/>
 </ruleset>

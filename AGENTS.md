@@ -60,7 +60,7 @@ All user-visible strings use the `brain-2fa` text domain (PHP and `@wordpress/i1
 Use the narrowest applicable checks:
 
 ```sh
-composer phpcs                  # WordPress-Extra + WordPress-Docs + PHPCompatibilityWP (PHP 8.1+), must stay clean
+composer phpcs                  # WordPress-Extra + WordPress-Docs + PHPCompatibilityWP (PHP 8.3+), must stay clean
 npm run lint                    # eslint-config-wordpress, must stay clean
 npm run build
 npm run make-pot                # after any string change; CI fails on a stale POT
@@ -71,7 +71,7 @@ php wp-cli.phar eval 'echo Brain_2FA\Utils::get_grace_period_days();'
 
 `wp-cli.phar` lives in the WordPress root (`../../..` from this plugin); a global `wp` also works.
 
-CI (`.github/workflows/ci.yml`) runs these checks plus PHP syntax on 8.1–8.4 and WordPress.org Plugin Check on every push to `master` and every pull request. The plugin is live on WordPress.org, so keep it green.
+CI (`.github/workflows/ci.yml`) runs these checks plus PHP syntax on 8.3–8.5 and WordPress.org Plugin Check on every push to `master` and every pull request. The plugin is live on WordPress.org, so keep it green.
 
 There is no PHPUnit configuration in this plugin. `npm run test:wp` (`tests/run-wp-cli.sh`) runs the WP-CLI checks in `tests/wp-cli/` against the local site: tab-scoped settings saves, Login Security page states, the code-method lockout warning, editable emails, concurrent code consumption and hashed email codes (`hardening`, which races parallel WP-CLI workers from `tests/wp-cli/workers/`), trusted devices (`trusted-devices`), enrollment statuses, the Overview and Users filters (`enrollment`), setup reminders including overlapping scans (`reminders`), the low recovery code warning (`recovery-warning`), the WooCommerce My Account tab (`account-tab`), and uninstall. They create throwaway users, capture mail and restore every option they touch, but run them on development sites only. Run one with `bash tests/run-wp-cli.sh emails`. Add a check there when you change behaviour they cover: use `b2_`-prefixed helpers, `$GLOBALS` for counters (top-level variables are local inside `wp eval-file`), and end with `WP_CLI::halt( 1 )` on failure. Not everything can be checked this way. For login changes, test a required user with no 2FA during the grace window and after expiry (restricted mode, including a 0-day grace period), a user with active TOTP through both the JavaScript-assisted path and a no-JavaScript submission (the server-rendered `brain2fa_code_fallback` field), and a WooCommerce customer on the My Account login form. For email changes, capture mail with the `pre_wp_mail` filter and check the rendered subject, body, recipient and sender.
 

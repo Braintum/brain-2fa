@@ -5,7 +5,7 @@ description: WordPress Coding Standards for Brain 2FA PHP and JavaScript. Use wh
 
 # WordPress Coding Standards (Brain 2FA)
 
-The PHP baseline is clean against `phpcs.xml.dist` (WordPress-Extra + WordPress-Docs + PHPCompatibilityWP, PHP 8.1+, WordPress 6.4+). The JavaScript baseline is clean against `eslint-config-wordpress`. Keep both clean: the PostToolUse hook runs `phpcbf`/`phpcs` and `eslint --fix`/`eslint` on every edited file and returns violations to you. **The hook only runs when the session was opened in the plugin directory** (see CLAUDE.md). If you got no hook feedback after an edit, assume it did not run: run `composer phpcs` and `npm run lint` yourself before reporting the work as done. CI runs the same checks on every push to `master`.
+The PHP baseline is clean against `phpcs.xml.dist` (WordPress-Extra + WordPress-Docs + PHPCompatibilityWP, PHP 8.3+, WordPress 6.4+). The JavaScript baseline is clean against `eslint-config-wordpress`. Keep both clean: the PostToolUse hook runs `phpcbf`/`phpcs` and `eslint --fix`/`eslint` on every edited file and returns violations to you. **The hook only runs when the session was opened in the plugin directory** (see CLAUDE.md). If you got no hook feedback after an edit, assume it did not run: run `composer phpcs` and `npm run lint` yourself before reporting the work as done. CI runs the same checks on every push to `master`.
 
 ## Commands
 
@@ -27,7 +27,7 @@ npm run lint:fix
 - **Long array syntax** `array( ... )`. Short `[]` is reported by WordPress-Core.
 - **Spacing:** tabs for indentation, a space inside parentheses `foo( $bar )`, and aligned `=` in consecutive assignments (phpcbf fixes this).
 - **Docblocks** on every file, class, method and property, with `@param`, `@return` and a `@package` tag. `@since` matches the version that introduced the code.
-- **Type declarations** are welcome (the code base targets PHP 8.1), but keep public method signatures compatible with `TwoFactorMethodInterface`.
+- **Type declarations** are welcome (the code base targets PHP 8.3), but keep public method signatures compatible with `TwoFactorMethodInterface`.
 - **Every PHP file** starts with the `ABSPATH` guard used in the existing files.
 - **Class files use PSR-4 names** (`includes/Emails/Mailer.php` holds `Brain_2FA\Emails\Mailer`), not WordPress `class-*.php` names. Start each class file with `<?php // phpcs:ignore WordPress.Files.FileName.InvalidClassFileName`, as the existing ones do. This is the only accepted file-level exception.
 - **View templates** (`includes/Admin/views/`) run in the global scope. Prefix every variable a template creates with `brain2fa_` (PrefixAllGlobals sniff), list the variables it receives in a `@var` docblock, and never build an `include` path from request data. Use a fixed `if`/`elseif` map instead.

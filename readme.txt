@@ -2,9 +2,9 @@
 Contributors: braintum
 Tags: two-factor authentication, 2fa, security, authenticator, totp
 Requires at least: 6.4
-Tested up to: 7.1
-Requires PHP: 8.1
-Stable tag: 1.3.0
+Tested up to: 7.2
+Requires PHP: 8.3
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,6 +133,11 @@ The JavaScript files in `assets/js/` are generated from the source files in `src
 
 == Changelog ==
 
+= 1.4.0 =
+
+* Change: Brain 2FA now requires PHP 8.3 or later. Sites on PHP 8.1 or 8.2 keep working with version 1.3.0 and are offered this update once PHP is upgraded.
+* Improvement: Tested with WordPress 7.2.
+
 = 1.3.0 =
 
 * New: WooCommerce customers get a Login Security tab in My Account with everything from the dashboard Login Security page: their protection summary, passkeys, authenticator app or email code setup, recovery codes, trusted devices and password sign-in. Customers are sent there for setup, in restricted setup mode, from email links and from the old dashboard address. Staff keep the dashboard page. Developers can change the tab's URL slug with `brain2fa_account_security_tab_slug`, turn it off with `brain2fa_account_security_tab`, or choose who uses it with `brain2fa_use_account_security_tab`.
@@ -205,6 +210,10 @@ The JavaScript files in `assets/js/` are generated from the source files in `src
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+
+Requires PHP 8.3 or later and is tested with WordPress 7.2. No changes to settings or to your users' two-factor setup.
 
 = 1.3.0 =
 
